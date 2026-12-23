@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# Du lieu/cau hinh ca nhan - KHONG commit
+server/.env
+server/config.json
+server/pay.db
+server/pay.db-wal
+server/pay.db-shm
+server/ann/
+
+# Build firmware
+firmware/**/build/
+*.bin
+*.elf
+*.map
+
+# OS
+.DS_Store

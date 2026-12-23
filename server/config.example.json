@@ -1,0 +1,15 @@
+{
+  "port_private": 9150,
+  "port_public": 9151,
+  "hook_token": "REPLACE_BANG_32_KY_TU_HEX",
+  "tts": "elevenlabs",
+  "voice_id": "",
+  "model": "eleven_v4_turbo",
+  "model_fallbacks": [
+    "eleven_turbo_v2_5",
+    "eleven_multilingual_v2"
+  ],
+  "edge_voice": "vi-VN-HoaiMyNeural",
+  "amount_min": 1000,
+  "ann_keep_days": 7
+}

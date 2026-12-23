@@ -1,0 +1,40 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loa thong bao chuyen khoan</title>
+<style>body{background:#14121a;color:#e8e4dc;font-family:system-ui,sans-serif;margin:0;padding:16px}
+h1{font-size:18px}table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{border-bottom:1px solid #2a2633;padding:6px 4px;text-align:left;vertical-align:top}
+input,button{background:#221f2b;color:#e8e4dc;border:1px solid #3a3547;border-radius:8px;padding:8px;font-size:14px}
+button{cursor:pointer}button:hover{background:#2e2939}.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+audio{height:28px}.ok{color:#7ee08a}.bad{color:#e07a7a}</style></head><body>
+<h1>Loa thong bao chuyen khoan (CYD)</h1>
+<div class="row">
+  <input id="amt" type="number" value="150000" style="width:130px">
+  <input id="cnt" placeholder="noi dung / ten nguoi gui" value="NGUYEN VAN A chuyen tien" style="flex:1;min-width:220px">
+  <button onclick="send()">Gui thu</button>
+  <button onclick="load()">Tai lai</button>
+</div>
+<div id="msg"></div>
+<table><thead><tr><th>Gio</th><th>Tien</th><th>Cau doc</th><th>Trang thai</th><th>Nghe</th></tr></thead>
+<tbody id="tb"></tbody></table>
+<script>
+async function send(){
+  const amt=+document.getElementById('amt').value, cnt=document.getElementById('cnt').value;
+  document.getElementById('msg').textContent='dang tao...';
+  const r=await fetch('/api/pay/test',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({amount:amt,content:cnt,description:cnt})});
+  const j=await r.json();
+  document.getElementById('msg').textContent = j.item? ('da tao: '+j.text) : ('loi: '+(j.error||'?'));
+  load();
+}
+async function load(){
+  const r=await fetch('/api/pay/history?limit=25'); const j=await r.json();
+  document.getElementById('tb').innerHTML=j.items.map(it=>{
+    const d=new Date(it.ts*1000).toLocaleString('vi-VN');
+    const st=it.played? 'da phat' : (it.ready? (it.mp3? 'cho phat':'loi TTS') : 'dang tao');
+    return `<tr><td>${d}</td><td>${it.amount.toLocaleString('vi-VN')}</td><td>${it.text||''}</td>
+      <td class="${it.played?'ok':'bad'}">${st}</td>
+      <td>${it.mp3?`<audio controls src="/${it.mp3}"></audio>`:''}</td></tr>`;}).join('');
+}
+load(); setInterval(load, 5000);
+</script></body></html>
